@@ -1,0 +1,149 @@
+/* ============================================
+   TEMA ADMIN KOPI SENJA - KUNING TUA
+   ============================================ */
+:root {
+    --cafe-primary: #B8860B;
+    --cafe-primary-rgb: 184, 134, 11;
+    --cafe-primary-dark: #8B6508;
+    --cafe-primary-light: #F5E6C4;
+    --cafe-cream: #FFF9EC;
+    --cafe-brown: #3E2A14;
+    --sidebar-width: 250px;
+    --topbar-height: 56px;
+
+    --bs-primary: var(--cafe-primary);
+    --bs-primary-rgb: var(--cafe-primary-rgb);
+    --bs-link-color: var(--cafe-primary-dark);
+    --bs-link-color-rgb: 139, 101, 8;
+    --bs-link-hover-color: var(--cafe-primary);
+    --bs-body-font-family: 'Poppins', sans-serif;
+    --bs-body-color: var(--cafe-brown);
+    --bs-body-bg: #FBF6EA;
+}
+
+/* Tombol */
+.btn-primary {
+    --bs-btn-bg: var(--cafe-primary);
+    --bs-btn-border-color: var(--cafe-primary);
+    --bs-btn-hover-bg: var(--cafe-primary-dark);
+    --bs-btn-hover-border-color: var(--cafe-primary-dark);
+    --bs-btn-active-bg: var(--cafe-primary-dark);
+    --bs-btn-active-border-color: var(--cafe-primary-dark);
+    --bs-btn-disabled-bg: var(--cafe-primary);
+    --bs-btn-disabled-border-color: var(--cafe-primary);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--cafe-primary-dark);
+    --bs-btn-border-color: var(--cafe-primary);
+    --bs-btn-hover-bg: var(--cafe-primary);
+    --bs-btn-hover-border-color: var(--cafe-primary);
+    --bs-btn-active-bg: var(--cafe-primary-dark);
+}
+
+/* Fokus input */
+.form-control:focus, .form-select:focus {
+    border-color: var(--cafe-primary);
+    box-shadow: 0 0 0 .25rem rgba(var(--cafe-primary-rgb), .25);
+}
+
+/* Pagination */
+.pagination {
+    --bs-pagination-color: var(--cafe-primary-dark);
+    --bs-pagination-active-bg: var(--cafe-primary);
+    --bs-pagination-active-border-color: var(--cafe-primary);
+}
+
+/* ===== Topbar ===== */
+.topbar {
+    background: var(--cafe-primary);
+    height: var(--topbar-height);
+    box-shadow: 0 2px 8px rgba(0,0,0,.1);
+    z-index: 1030;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+    background: var(--cafe-brown) !important; /* offcanvas-lg memaksa transparan di >= lg */
+    width: var(--sidebar-width);
+}
+@media (min-width: 992px) {
+    .sidebar {
+        position: sticky;
+        top: var(--topbar-height);
+        height: calc(100vh - var(--topbar-height));
+        flex-shrink: 0;
+        overflow-y: auto;
+    }
+}
+.sidebar-label {
+    color: rgba(255,255,255,.4);
+    font-size: .7rem;
+    letter-spacing: .1em;
+    padding: 1.25rem 1.25rem .5rem;
+}
+.sidebar .nav-link {
+    color: rgba(255,255,255,.75);
+    padding: .7rem 1.25rem;
+    border-left: 4px solid transparent;
+    transition: .2s;
+}
+.sidebar .nav-link i { width: 1.5rem; display: inline-block; }
+.sidebar .nav-link:hover {
+    color: #fff;
+    background: rgba(255,255,255,.06);
+}
+.sidebar .nav-link.active {
+    color: #fff;
+    background: rgba(var(--cafe-primary-rgb), .25);
+    border-left-color: var(--cafe-primary);
+    font-weight: 500;
+}
+
+/* ===== Konten ===== */
+.admin-wrapper { min-height: calc(100vh - var(--topbar-height)); }
+.content { min-width: 0; }
+
+.page-title { font-weight: 600; margin-bottom: .25rem; }
+.breadcrumb { --bs-breadcrumb-font-size: .85rem; }
+
+.card { border: none; box-shadow: 0 2px 10px rgba(62,42,20,.06); }
+.card-header {
+    background: #fff;
+    border-bottom: 2px solid var(--cafe-primary-light);
+    font-weight: 600;
+}
+
+.stat-card .stat-icon {
+    width: 52px; height: 52px;
+    border-radius: .75rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    background: var(--cafe-primary-light);
+    color: var(--cafe-primary-dark);
+}
+
+.table thead th {
+    background: var(--cafe-primary-light);
+    color: var(--cafe-brown);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-tersedia { background: #d1e7dd; color: #0f5132; }
+.badge-habis    { background: #f8d7da; color: #842029; }
+
+.detail-table th { width: 180px; color: #7a6a55; font-weight: 500; }
+
+/* ===== Footer ===== */
+.admin-footer {
+    background: #fff;
+    border-top: 1px solid var(--cafe-primary-light);
+    gap: .25rem;
+}
+
+/* Paksa warna sidebar (menimpa background transparan dari .offcanvas-lg Bootstrap) */
+aside.sidebar.offcanvas-lg,
+aside.sidebar.offcanvas-lg .offcanvas-body {
+    background-color: var(--cafe-brown) !important;
+    --bs-offcanvas-bg: var(--cafe-brown);
+}
